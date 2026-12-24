@@ -99,8 +99,8 @@ function App(){
  async function findGame(){if(!supabase||!session){setNotice('Sign in to join online matchmaking.');return}setBotGame(false);setBusy(true);setNotice('Looking for an opponent…');try{const{data,error}=await supabase.rpc('find_or_create_match');if(error)throw error;setGame(data);setMyId(session.user.id);setFen(data.fen);setQueue(data.status==='waiting');setNotice(data.status==='waiting'?'Waiting for another player to join…':'Match found! You are '+(data.white_id===session.user.id?'White':'Black')+'.');}catch(e){setNotice(e.message)}finally{setBusy(false)}}
  useEffect(()=>{if(!game?.id||!supabase||botGame)return;const ch=supabase.channel('game-'+game.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:`id=eq.${game.id}`},({new:r})=>{setGame(r);setFen(r.fen);setQueue(r.status==='waiting');if(r.status==='active')setNotice('Game in progress');if(r.status==='finished')setNotice(r.result||'Game finished')}).subscribe();return()=>supabase.removeChannel(ch)},[game?.id]);
  function startBot(rating){
-  if(!session){setNotice('Create an account or sign in to play bots.');setTab('account');return}
-  const start=new Chess();setBotGame(true);setBotRating(rating);setMyId(session.user.id);setGame({id:'bot-'+Date.now(),white_id:session.user.id,black_id:'computer',status:'active',fen:start.fen(),ply:0,result:null});setFen(start.fen());setSelected(null);setLegal([]);setQueue(false);setNotice('Playing the '+rating+' estimated-Elo bot. You are White.');setTab('play');
+  const start=new Chess(),playerId=session?.user.id||'local-bot-player';
+  setBotGame(true);setBotRating(rating);setMyId(playerId);setGame({id:'bot-'+Date.now(),white_id:playerId,black_id:'computer',status:'active',fen:start.fen(),ply:0,result:null});setFen(start.fen());setSelected(null);setLegal([]);setQueue(false);setNotice('Playing the '+rating+' estimated-Elo bot. You are White.');setTab('play');
  }
  async function move(to){
   if(!selected||busy||!game)return;
