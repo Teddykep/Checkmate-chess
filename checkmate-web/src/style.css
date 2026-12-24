@@ -31,7 +31,7 @@
 .clock-row{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0}.clock{flex:1;text-align:center;padding:9px 12px;border:1px solid #34465f;border-radius:9px;background:#0e1928;color:#b8c7d9;font:700 14px 'Space Grotesk';font-variant-numeric:tabular-nums}.active-clock{border-color:#f2c66d;color:#f2c66d;background:#253248}.square.capture-target:after{width:72%;height:72%;background:transparent;border:4px solid #d94b54;box-shadow:0 0 0 2px #fff5;opacity:.95}.square.capture-target{z-index:1}
 
 /* Promotion choice dialog */
-.promotion-backdrop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:#07101dcc;backdrop-filter:blur(5px)}
+.promotion-backdrop{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:18px;background:#07101dcc;backdrop-filter:blur(5px)}
 .promotion-dialog{width:min(100%,360px);padding:22px;border:1px solid #53647a;border-radius:18px;background:#17263a;box-shadow:0 24px 80px #0009;text-align:center;color:#edf2f8}
 .promotion-dialog>b{font:700 19px 'Space Grotesk'}
 .promotion-dialog>p{margin:8px 0 16px;color:#9fb0c5;font-size:13px}
@@ -82,12 +82,15 @@
 .checkmate-status{margin:16px 0 8px;padding:17px 12px;border:2px solid #e32636;border-radius:13px;background:linear-gradient(135deg,#5a1722,#301923);color:#fff;font:800 18px 'Space Grotesk';letter-spacing:.2px;text-align:center;box-shadow:0 0 0 3px #e3263622,0 8px 24px #0005;}
 
 
-/* Checkmate king breaks into falling stone-like fragments; the red check outline stays visible. */
+/* Checkmate: the king fractures into pieces and collapses in place, without tipping over. */
 .square.checkmate-king{z-index:6;overflow:visible}
-.square.checkmate-king .piece-svg{animation:kingCrumble 1.45s cubic-bezier(.2,.75,.25,1) forwards;transform-origin:50% 50%}
-.square.checkmate-king::after{content:"";position:absolute;inset:-24%;z-index:5;pointer-events:none;background:linear-gradient(145deg,transparent 39%,#f7d58a 40% 48%,transparent 49%) 5% 0%/42% 58% no-repeat,linear-gradient(35deg,transparent 38%,#d7e0e9 39% 48%,transparent 49%) 88% 8%/45% 58% no-repeat,linear-gradient(110deg,transparent 39%,#b7c5d5 40% 49%,transparent 50%) 15% 90%/48% 54% no-repeat,linear-gradient(65deg,transparent 38%,#f2c66d 39% 48%,transparent 49%) 90% 88%/42% 56% no-repeat;opacity:0;animation:kingShards 1.45s ease-out forwards}
-@keyframes kingCrumble{0%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:brightness(1);clip-path:inset(0)}18%{transform:translateY(-5%) rotate(-7deg) scale(1.05);filter:brightness(1.7)}42%{opacity:1;transform:translate(-2%,-3%) rotate(5deg) scale(.96);filter:brightness(1.35);clip-path:polygon(0 0,100% 0,100% 29%,88% 36%,100% 48%,82% 57%,100% 100%,0 100%,15% 77%,0 63%,14% 48%,0 32%)}72%{opacity:1;transform:translate(5%,8%) rotate(15deg) scale(.88);filter:brightness(1.1);clip-path:polygon(0 0,100% 0,88% 27%,100% 43%,77% 56%,95% 100%,10% 100%,20% 76%,0 61%,17% 40%)}100%{opacity:1;transform:translate(10%,18%) rotate(24deg) scale(.78);filter:brightness(.9);clip-path:polygon(8% 0,92% 0,78% 24%,100% 42%,73% 57%,88% 100%,22% 100%,31% 75%,5% 59%,22% 39%)}}
-@keyframes kingShards{0%{opacity:0;transform:translateY(-8%) scale(.55) rotate(0)}24%{opacity:1}65%{opacity:1;transform:translateY(12%) scale(1.12) rotate(13deg)}100%{opacity:.95;transform:translateY(38%) scale(1.3) rotate(28deg)}}
+.square.checkmate-king .piece-svg{animation:kingFracture 1.55s ease-in forwards;transform-origin:50% 50%}
+.square.checkmate-king::before,.square.checkmate-king::after{content:"";position:absolute;inset:5%;z-index:7;pointer-events:none;opacity:0}
+.square.checkmate-king::before{background:linear-gradient(135deg,#e6edf4 0 48%,transparent 49%) 5% 4%/42% 42% no-repeat,linear-gradient(45deg,#bdc9d6 0 48%,transparent 49%) 94% 18%/38% 38% no-repeat,linear-gradient(225deg,#f2c66d 0 48%,transparent 49%) 16% 92%/40% 35% no-repeat;animation:kingFragmentsA 1.55s ease-out forwards}
+.square.checkmate-king::after{background:linear-gradient(35deg,#d8e1eb 0 48%,transparent 49%) 80% 0/38% 42% no-repeat,linear-gradient(155deg,#f7d58a 0 48%,transparent 49%) 0 65%/36% 35% no-repeat,linear-gradient(300deg,#aebdcd 0 48%,transparent 49%) 100% 100%/34% 34% no-repeat;animation:kingFragmentsB 1.55s ease-out forwards}
+@keyframes kingFracture{0%{opacity:1;transform:scale(1);filter:brightness(1);clip-path:inset(0)}18%{opacity:1;transform:scale(1.04);filter:brightness(1.8);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}38%{opacity:1;transform:translateY(2%) scale(.96);filter:brightness(1.35);clip-path:polygon(12% 0,88% 0,77% 18%,100% 32%,79% 49%,93% 66%,69% 100%,30% 100%,12% 79%,0 61%,17% 43%,0 24%)}68%{opacity:.85;transform:translateY(8%) scale(.82);filter:brightness(1.05);clip-path:polygon(25% 0,75% 0,62% 25%,84% 43%,62% 60%,76% 100%,37% 100%,24% 76%,8% 58%,25% 39%)}100%{opacity:0;transform:translateY(16%) scale(.58);filter:brightness(.8);clip-path:polygon(42% 0,60% 0,54% 32%,67% 51%,51% 65%,58% 100%,42% 100%,39% 70%,26% 55%,42% 35%)}}
+@keyframes kingFragmentsA{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(-12%,24%) scale(1.35)}}
+@keyframes kingFragmentsB{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(13%,30%) scale(1.4)}}
 @media(prefers-reduced-motion:reduce){.square.checkmate-king .piece-svg,.square.checkmate-king::after{animation-duration:.01ms;animation-iteration-count:1}}
 
 
