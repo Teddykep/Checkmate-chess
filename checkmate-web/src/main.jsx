@@ -16,6 +16,17 @@ function cleanRoomName(value){
  const words=normalized.split(/\\s+/).map(word=>word.replace(/[^a-z]/g,'')).filter(Boolean);
  return name.length>=2&&!words.some(word=>blockedNameWords.includes(word))?name:null;
 }
+function inferLastMove(previousFen,nextFen){
+ if(!previousFen||!nextFen||previousFen===nextFen)return null;
+ try{
+  const before=new Chess(previousFen),target=nextFen.split(' ').slice(0,4).join(' ');
+  for(const candidate of before.moves({verbose:true})){
+   const test=new Chess(previousFen);test.move(candidate);
+   if(test.fen().split(' ').slice(0,4).join(' ')===target)return candidate;
+  }
+ }catch{}
+ return null;
+}
 function chooseBotMove(fen,rating){
  const position=new Chess(fen),moves=position.moves({verbose:true});
  if(!moves.length)return null;
@@ -55,7 +66,7 @@ function Piece({color,type,skin}) {
 function App(){
  const[session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[username,setUsername]=useState(''),[authMode,setAuthMode]=useState('in'),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false),[confirmationPending,setConfirmationPending]=useState(false);
  const[skin,setSkin]=useState(localStorage.getItem('cm-skin')||'classic'),[board,setBoard]=useState(localStorage.getItem('cm-board')||'wood');
- const[game,setGame]=useState(null),[fen,setFen]=useState(new Chess().fen()),[selected,setSelected]=useState(null),[legal,setLegal]=useState([]),[busy,setBusy]=useState(false),[tab,setTab]=useState('play'),[queue,setQueue]=useState(false),[myId,setMyId]=useState(null),[opponent,setOpponent]=useState('Opponent'),[copied,setCopied]=useState(false),[botGame,setBotGame]=useState(false),[botRating,setBotRating]=useState(800),[roomCodeInput,setRoomCodeInput]=useState(''),[roomName,setRoomName]=useState(localStorage.getItem('cm-room-name')||'Player'),[friendAction,setFriendAction]=useState('create'),[promotion,setPromotion]=useState(null);
+ const[game,setGame]=useState(null),[fen,setFen]=useState(new Chess().fen()),[selected,setSelected]=useState(null),[legal,setLegal]=useState([]),[busy,setBusy]=useState(false),[tab,setTab]=useState('play'),[queue,setQueue]=useState(false),[myId,setMyId]=useState(null),[opponent,setOpponent]=useState('Opponent'),[copied,setCopied]=useState(false),[botGame,setBotGame]=useState(false),[botRating,setBotRating]=useState(800),[roomCodeInput,setRoomCodeInput]=useState(''),[roomName,setRoomName]=useState(localStorage.getItem('cm-room-name')||'Player'),[friendAction,setFriendAction]=useState('create'),[promotion,setPromotion]=useState(null),[lastMove,setLastMove]=useState(null);
 
  const chess=useMemo(()=>{try{return new Chess(fen)}catch{return new Chess()}},[fen]);
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
@@ -98,10 +109,10 @@ function App(){
  }
  async function findGame(){if(!supabase||!session){setNotice('Sign in to join online matchmaking.');return}setBotGame(false);setBusy(true);setNotice('Looking for an opponent…');try{const{data,error}=await supabase.rpc('find_or_create_match');if(error)throw error;setGame(data);setMyId(session.user.id);setFen(data.fen);setQueue(data.status==='waiting');setNotice(data.status==='waiting'?'Waiting for another player to join…':'Match found! You are '+(data.white_id===session.user.id?'White':'Black')+'.');}catch(e){setNotice(e.message)}finally{setBusy(false)}}
 
- useEffect(()=>{if(!game?.id||!supabase||botGame)return;const ch=supabase.channel('game-'+game.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:`id=eq.${game.id}`},({new:r})=>{setGame(r);setFen(r.fen);setQueue(r.status==='waiting');if(r.status==='active')setNotice('Game in progress');if(r.status==='finished')setNotice(r.result||'Game finished')}).subscribe();return()=>supabase.removeChannel(ch)},[game?.id]);
+ useEffect(()=>{if(!game?.id||!supabase||botGame)return;const ch=supabase.channel('game-'+game.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:`id=eq.${game.id}`},({new:r})=>{setGame(r);setFen(current=>{const moved=inferLastMove(current,r.fen);if(moved)setLastMove(moved);return r.fen});setQueue(r.status==='waiting');if(r.status==='active')setNotice('Game in progress');if(r.status==='finished')setNotice(r.result||'Game finished')}).subscribe();return()=>supabase.removeChannel(ch)},[game?.id]);
  function startBot(rating){
   const start=new Chess(),playerId=session?.user.id||'local-bot-player';
-  setBotGame(true);setBotRating(rating);setMyId(playerId);setGame({id:'bot-'+Date.now(),white_id:playerId,black_id:'computer',status:'active',fen:start.fen(),ply:0,result:null});setFen(start.fen());setSelected(null);setLegal([]);setQueue(false);setNotice('Playing the '+rating+' estimated-Elo bot ('+(botLevels.find(x=>x.elo===rating)?.label||'')+'). You are White.');setTab('bot');
+  setBotGame(true);setBotRating(rating);setMyId(playerId);setGame({id:'bot-'+Date.now(),white_id:playerId,black_id:'computer',status:'active',fen:start.fen(),ply:0,result:null});setFen(start.fen());setLastMove(null);setSelected(null);setLegal([]);setQueue(false);setNotice('Playing the '+rating+' estimated-Elo bot ('+(botLevels.find(x=>x.elo===rating)?.label||'')+'). You are White.');setTab('bot');
  }
  async function move(to,promotionChoice='q',fromSquare=selected){
   if(!fromSquare||busy||!game)return;
@@ -110,7 +121,7 @@ function App(){
   if(botGame){
    const result=g.isGameOver()?(g.isCheckmate()?'You win by checkmate':'Draw'):null;
    const afterPlayer={...game,fen:g.fen(),ply:game.ply+1,status:result?'finished':'active',result};
-   setGame(afterPlayer);setFen(g.fen());
+   setGame(afterPlayer);setLastMove(g.history({verbose:true}).at(-1));setFen(g.fen());
    if(result){setNotice(result);setBusy(false);return}
    setNotice('Bot is thinking…');
    window.setTimeout(()=>{
@@ -118,7 +129,7 @@ function App(){
     if(choice)reply.move(choice);
     const botResult=reply.isGameOver()?(reply.isCheckmate()?'Bot wins by checkmate':'Draw'):null;
     const afterBot={...afterPlayer,fen:reply.fen(),ply:afterPlayer.ply+1,status:botResult?'finished':'active',result:botResult};
-    setGame(afterBot);setFen(reply.fen());setNotice(botResult||'Your turn');setBusy(false);
+    setGame(afterBot);setLastMove(reply.history({verbose:true}).at(-1));setFen(reply.fen());setNotice(botResult||'Your turn');setBusy(false);
    },800);
    return;
   }
@@ -127,7 +138,7 @@ function App(){
   setBusy(false);
  }
  function squareClick(sq){if(!game||game.status!=='active'||promotion)return;const mine=(game.white_id===myId&&chess.turn()==='w')||(game.black_id===myId&&chess.turn()==='b');if(!mine)return;if(selected&&legal.includes(sq)){const pawn=chess.get(selected);if(pawn?.type==='p'&&((pawn.color==='w'&&sq[1]==='8')||(pawn.color==='b'&&sq[1]==='1'))){setPromotion({from:selected,to:sq,color:pawn.color});setSelected(null);setLegal([]);return}move(sq);return}if(chess.get(sq)&&((chess.turn()==='w'&&chess.get(sq).color==='w')||(chess.turn()==='b'&&chess.get(sq).color==='b'))){setSelected(sq);setLegal(chess.moves({square:sq,verbose:true}).map(m=>m.to))}else{setSelected(null);setLegal([])}}
- const lastMove=chess.history({verbose:true}).at(-1);
+ 
  const checkedKing=chess.isCheck()?(()=>{for(const rank of '12345678')for(const file of 'abcdefgh'){const sq=file+rank,p=chess.get(sq);if(p?.type==='k'&&p.color===chess.turn())return sq}return null})():null;
  const squares=Array.from({length:64},(_,i)=>{const f='abcdefgh'[i%8],r=8-Math.floor(i/8);return f+r});
  const movePath=(from,to,flipped=false)=>{
