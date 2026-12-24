@@ -68,7 +68,7 @@ function App(){
  const[skin,setSkin]=useState(localStorage.getItem('cm-skin')||'classic'),[board,setBoard]=useState(localStorage.getItem('cm-board')||'wood');
  const[game,setGame]=useState(null),[fen,setFen]=useState(new Chess().fen()),[selected,setSelected]=useState(null),[legal,setLegal]=useState([]),[busy,setBusy]=useState(false),[tab,setTab]=useState('play'),[queue,setQueue]=useState(false),[myId,setMyId]=useState(null),[opponent,setOpponent]=useState('Opponent'),[copied,setCopied]=useState(false),[botGame,setBotGame]=useState(false),[botRating,setBotRating]=useState(800),[roomCodeInput,setRoomCodeInput]=useState(''),[roomName,setRoomName]=useState(localStorage.getItem('cm-room-name')||'Player'),[friendAction,setFriendAction]=useState('create'),[promotion,setPromotion]=useState(null),[lastMove,setLastMove]=useState(null);
 
- const gameRef=useRef(game),fenRef=useRef(fen);gameRef.current=game;fenRef.current=fen;
+ const gameRef=useRef(game),fenRef=useRef(fen),dragFromRef=useRef(null),suppressClickRef=useRef(false);gameRef.current=game;fenRef.current=fen;
  const chess=useMemo(()=>{try{return new Chess(fen)}catch{return new Chess()}},[fen]);
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setSession(data.session));const{data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
  useEffect(()=>{if(!session)return;loadProfile();},[session]);
@@ -151,10 +151,12 @@ function App(){
    },800);
   }
  }
+ function haptic(pattern=[18]){try{if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate(pattern)}catch{}}
  async function move(to,promotionChoice='q',fromSquare=selected){
   if(!fromSquare||busy||!game)return;
-  const g=new Chess(fen);try{g.move({from:fromSquare,to,promotion:promotionChoice})}catch{return}
-  setLastMove(g.history({verbose:true}).at(-1));
+  const g=new Chess(fen);let played;try{played=g.move({from:fromSquare,to,promotion:promotionChoice})}catch{return}
+  haptic(g.isCheckmate()?[70,35,120,35,180]:g.isCheck()?[45,30,70]:played.captured?[55,25,55]:[18]);
+  setLastMove(played);
   setBusy(true);setSelected(null);setLegal([]);
   if(botGame){
    const result=g.isGameOver()?(g.isCheckmate()?'You win by checkmate':'Draw'):null;
