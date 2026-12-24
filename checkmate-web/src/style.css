@@ -231,3 +231,14 @@ footer span{font:12px 'VT323',monospace;letter-spacing:1.2px;color:#b8c3a2}
   .mode-card b{font-size:11px}
   .gamepanel{padding:9px}
 }
+
+
+/* Logo: weathered stone with a quiet moss undertone (not neon). */
+.brand{
+  color:#b4b7a5;
+  text-shadow:2px 2px 0 #263129, 1px 1px 0 #66705e;
+}
+.brand svg{
+  color:#a5ad98;
+  filter:drop-shadow(2px 2px 0 #263129);
+}
