@@ -31,16 +31,22 @@ function chooseBotMove(fen,rating){
 function Piece({color,type,skin}) {
  const fill=sets[skin]?.[color==='w'?'white':'black']||'#f8f3e9';
  const stroke=color==='w'?'#263244':'#f0e7d6';
- const base=<><path d="M22 82h56l-4 9H26z" /><path d="M28 75h44v7H28z" /></>;
- const body={
-  p:<><circle cx="50" cy="24" r="11"/><path d="M39 39h22l-3 8c0 8 9 14 11 27H31c2-13 11-19 11-27z"/></>,
-  r:<><path d="M29 17h10v10h8V17h7v10h8V17h10v23H29z"/><path d="M35 40h30l-4 34H39z"/></>,
-  n:<><path d="M29 74c2-13 8-21 16-28l-8-15 8-13 13 9 12 1 7 12-8 8-3 26z"/><circle cx="58" cy="34" r="2.5" fill={stroke} stroke="none"/><path d="M45 20l8-7 5 10" fill="none" stroke={stroke} strokeWidth="3" strokeLinecap="round"/></>,
-  b:<><circle cx="50" cy="19" r="8"/><path d="M45 30h10l-2 9c5 7 12 13 14 35H33c2-22 9-28 14-35z"/><path d="M44 29l12 15" fill="none" stroke={stroke} strokeWidth="3"/></>,
-  q:<><path d="M29 29l-7-12 13 6 15-12 15 12 13-6-7 12-6 11H35z"/><circle cx="22" cy="15" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="78" cy="15" r="5"/><path d="M35 42h30l-4 32H39z"/></>,
-  k:<><path d="M46 8h8v11h11v8H54v10h-8V27H35v-8h11z"/><path d="M38 40h24l-2 9c0 8 9 13 11 25H29c2-12 11-17 11-25z"/></>
+ const detail=color==='w'?'#d6cbb8':'#111923';
+ const shapes={
+  p:<><circle cx="50" cy="23" r="10.5"/><path d="M41 36c-1 7-4 12-9 18-4 5-6 12-7 20h50c-1-8-3-15-7-20-5-6-8-11-9-18z"/><path d="M38 76h24"/></>,
+  r:<><path d="M28 17h12v10h7V17h7v10h7V17h11v24H28z"/><path d="M35 41h30l-3 34H38z"/><path d="M39 47h22M38 69h24"/></>,
+  n:<><path d="M29 76c1-9 4-17 11-24l8-7-9-10c-4-5-3-12 2-17l9-7 4 11 12 3 9 14-7 9-8 3 1 25z"/><path d="M43 24l8 7 9 1-5-9" /><circle cx="62" cy="34" r="2.5" fill={detail} stroke="none"/><path d="M35 76h31"/></>,
+  b:<><circle cx="50" cy="17" r="7"/><path d="M45 27c-1 8-7 13-11 20-4 7-5 16-6 28h44c-1-12-2-21-6-28-4-7-10-12-11-20z"/><path d="M43 32l14 19" fill="none" stroke={detail} strokeWidth="4"/><path d="M39 67h22"/></>,
+  q:<><path d="M25 20l10 9 15-17 15 17 10-9-5 25H30z"/><circle cx="24" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="76" cy="17" r="4"/><path d="M34 45h32l-4 30H38z"/><path d="M39 53h22"/></>,
+  k:<><path d="M46 8h8v11h11v8H54v11h-8V27H35v-8h11z"/><path d="M39 42c0-7 5-11 11-11s11 4 11 11c0 7 5 12 9 18 3 5 4 10 4 16H26c0-6 1-11 4-16 4-6 9-11 9-18z"/><path d="M38 66h24"/></>
  };
- return <svg className="piece-svg" viewBox="0 0 100 100" aria-hidden="true"><g fill={fill} stroke={stroke} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">{body[type]}{base}</g></svg>;
+ return <svg className="piece-svg" viewBox="0 0 100 100" aria-hidden="true">
+  <g fill={fill} stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+   {shapes[type]}
+   <path d="M27 78h46l4 7H23zM22 86h56l3 7H19z"/>
+  </g>
+  <path d="M31 82h38M27 89h46" fill="none" stroke={detail} strokeOpacity=".45" strokeWidth="1.5" strokeLinecap="round"/>
+ </svg>;
 }
 function App(){
  const[session,setSession]=useState(null),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[username,setUsername]=useState(''),[authMode,setAuthMode]=useState('in'),[notice,setNotice]=useState(''),[loading,setLoading]=useState(false),[confirmationPending,setConfirmationPending]=useState(false);
