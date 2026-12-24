@@ -7,7 +7,7 @@ import'./style.css';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase=url&&key?createClient(url,key):null;
 const sets={classic:{label:'Classic',white:'#f8f3e9',black:'#242a35',glyph:'♟'},royal:{label:'Royal',white:'#f4d58d',black:'#7042a0',glyph:'♟'},pixel:{label:'Pixel',white:'#e8f2ff',black:'#2463a6',glyph:'♟'},neon:{label:'Neon',white:'#80f7ff',black:'#b24bff',glyph:'♟'}};
-const boards={wood:['#b8b99a','#69775f'],slate:['#c4c4ae','#727d67'],mint:['#c4c99f','#7a8967'],midnight:['#536050','#344238']};
+const boards={wood:['#ead7b7','#a87952'],slate:['#cbd5e1','#64748b'],mint:['#d6f2df','#609b7b'],midnight:['#34445d','#182438']};
 const botLevels=[{elo:400,label:'Beginner'},{elo:800,label:'Novice'},{elo:1200,label:'Intermediate'},{elo:1600,label:'Advanced'},{elo:2000,label:'Expert'}];
 const blockedNameWords=['fuck','shit','bitch','ass','asshole','bastard','damn','hell','crap','dick','pussy','cunt','nigger','faggot','slut','whore'];
 function cleanRoomName(value){
