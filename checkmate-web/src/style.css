@@ -89,3 +89,8 @@
 @keyframes kingCrumble{0%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:brightness(1)}22%{transform:translateY(-5%) rotate(-7deg) scale(1.05);filter:brightness(1.7)}55%{opacity:.9;transform:translate(4%,-8%) rotate(13deg) scale(.88);filter:brightness(1.4)}100%{opacity:0;transform:translate(10%,22%) rotate(28deg) scale(.28);filter:blur(5px)}}
 @keyframes kingShards{0%{opacity:0;transform:scale(.55) rotate(0)}24%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(24deg)}}
 @media(prefers-reduced-motion:reduce){.square.checkmate-king .piece-svg,.square.checkmate-king::after{animation-duration:.01ms;animation-iteration-count:1}}
+
+
+/* Keep touch gestures on the chessboard instead of letting iOS Safari scroll the page. */
+.board{touch-action:none!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+.board .square{touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
