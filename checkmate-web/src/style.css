@@ -45,3 +45,9 @@
 /* Board state indicators */
 .square.last-move{box-shadow:inset 0 0 0 999px #f2c66d38;}
 .square.in-check{box-shadow:inset 0 0 0 4px #f0525d, inset 0 0 0 999px #e43f4b55;}
+
+/* Duolingo-style last-move route overlay */
+.board{position:relative}
+.move-path{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.move-path path{fill:none;stroke:#ffd34e;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;opacity:.96;filter:drop-shadow(0 2px 2px #38260099)}
+.move-path circle{fill:#ffd34e;stroke:#fff3bf;stroke-width:5;filter:drop-shadow(0 2px 2px #38260099)}
