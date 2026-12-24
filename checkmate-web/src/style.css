@@ -106,3 +106,58 @@
 .drag-ghost .piece-svg{width:100%;height:100%}
 
 
+
+
+/* Interface theme selector */
+.theme-menu-wrap{position:relative;display:flex}
+nav .theme-menu-trigger{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #2b3b51;background:#172438;color:#aebed2;border-radius:11px;padding:11px 16px;font-weight:700;font-size:13px}
+nav .theme-menu-trigger.active{border-color:#f2c66d;color:#f2c66d}
+.theme-dropdown{position:absolute;right:0;top:calc(100% + 9px);z-index:1500;width:min(290px,calc(100vw - 30px));padding:12px;border:1px solid #43536a;border-radius:15px;background:#142236;box-shadow:0 18px 48px #0009;display:grid;gap:7px}
+.theme-dropdown>b{padding:3px 5px 6px;color:#edf2f8;font:700 13px 'Space Grotesk'}
+.theme-option{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px;border:1px solid #30435b;border-radius:10px;background:#1b2b41;color:#edf2f8}
+.theme-option.chosen{border-color:#f2c66d;background:#26374c}
+.theme-option-icon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:9px;background:#0e1928;font-size:19px}
+.theme-option>span:nth-child(2){display:grid;gap:3px;flex:1;min-width:0}
+.theme-option strong{font-size:12px}
+.theme-option small{font-size:10px;color:#9eafc3}
+.theme-option>svg{color:#f2c66d;flex:0 0 auto}
+@media(max-width:420px){nav{gap:6px}nav button,.theme-menu-trigger{padding:10px 8px!important;font-size:11px!important}.theme-menu-trigger{gap:5px!important}.theme-dropdown{right:0}}
+
+/* Spring: moss-covered stone panels with a living grass edge. The chessboard is intentionally untouched. */
+.app[data-theme="spring"]{color:#edf4e7;background:radial-gradient(ellipse at 50% -10%,#405b3b 0,#202f29 55%,#17231f 100%);padding-bottom:1px}
+.app[data-theme="spring"] header{border-color:#52694d}
+.app[data-theme="spring"] .brand{color:#d9e8ae}
+.app[data-theme="spring"] .eyebrow{color:#d1e29b}
+.app[data-theme="spring"] nav button,.app[data-theme="spring"] .secondary,.app[data-theme="spring"] .theme-menu-trigger{color:#e1ead6;border:1px solid #65765a;background:linear-gradient(180deg,#66834d 0 13%,#53644a 13% 100%);box-shadow:inset 0 1px #c0d59a55,0 3px 0 #28382b}
+.app[data-theme="spring"] nav button.active,.app[data-theme="spring"] .theme-menu-trigger.active{background:linear-gradient(180deg,#91ad65 0 13%,#718b57 13% 100%);border-color:#c2d69b;color:#fff}
+.app[data-theme="spring"] .gamepanel,.app[data-theme="spring"] .auth,.app[data-theme="spring"] .setupbox,.app[data-theme="spring"] .bot-picker,.app[data-theme="spring"] .friend-rooms{border:1px solid #71836a;border-top:5px solid #8eae62;background:linear-gradient(180deg,#8da96a 0 7px,#586a50 7px,#394b3d 100%);box-shadow:inset 0 1px #d4e0a255,0 10px 28px #07140c66;color:#f0f4e9}
+.app[data-theme="spring"] .mode-card,.app[data-theme="spring"] .choice{border:1px solid #71836a;border-top:5px solid #8eae62;background:linear-gradient(180deg,#91ad6c 0 7px,#586a50 7px,#3b4d40 100%);color:#f4f7ec;box-shadow:inset 0 1px #d4e0a255,0 5px 0 #243429}
+.app[data-theme="spring"] .mode-icon,.app[data-theme="spring"] .mode-arrow,.app[data-theme="spring"] .choice svg{color:#d9e99c}
+.app[data-theme="spring"] .primary{background:linear-gradient(180deg,#c1d88b 0 12%,#8da85d 12% 100%);border:1px solid #d0e3a2;color:#233525;box-shadow:0 3px 0 #34482e}
+.app[data-theme="spring"] .iconbtn,.app[data-theme="spring"] .theme-dropdown{background:#405340;border-color:#84966e;color:#f0f5e7}
+.app[data-theme="spring"] .theme-option{background:#52684c;border-color:#82936e;color:#f3f6e9}
+.app[data-theme="spring"] .theme-option.chosen{border-color:#d2e69b;background:#657d55}
+.app[data-theme="spring"] .theme-option-icon{background:#344638}
+.app[data-theme="spring"] .theme-option>svg{color:#e0edaa}
+.app[data-theme="spring"] input,.app[data-theme="spring"] select{background:#26382e!important;border-color:#71836a!important;color:#f3f6e9!important}
+.app[data-theme="spring"] .player small,.app[data-theme="spring"] .muted,.app[data-theme="spring"] .mode-card small{color:#d0ddc5}
+.app[data-theme="spring"] footer{border-color:#52694d;color:#b4c99a}
+
+/* Moonlit: cool slate, dusk blue and a restrained lavender accent. */
+.app[data-theme="moonlit"]{color:#f0edf9;background:radial-gradient(ellipse at 50% -15%,#45416b 0,#25263f 55%,#171b30 100%);padding-bottom:1px}
+.app[data-theme="moonlit"] header{border-color:#494765}
+.app[data-theme="moonlit"] .brand,.app[data-theme="moonlit"] .eyebrow{color:#d2c2ff}
+.app[data-theme="moonlit"] nav button,.app[data-theme="moonlit"] .secondary,.app[data-theme="moonlit"] .theme-menu-trigger{color:#e6e1f5;border-color:#55516f;background:linear-gradient(180deg,#55516f,#35334e)}
+.app[data-theme="moonlit"] nav button.active,.app[data-theme="moonlit"] .theme-menu-trigger.active{background:linear-gradient(180deg,#b5a2e8,#8976c1);border-color:#d2c2ff;color:#211e37}
+.app[data-theme="moonlit"] .gamepanel,.app[data-theme="moonlit"] .auth,.app[data-theme="moonlit"] .setupbox,.app[data-theme="moonlit"] .bot-picker,.app[data-theme="moonlit"] .friend-rooms{border-color:#514e70;background:linear-gradient(145deg,#34334f,#24283f);color:#f0edf9}
+.app[data-theme="moonlit"] .mode-card,.app[data-theme="moonlit"] .choice{border-color:#5b567d;background:linear-gradient(145deg,#514b70,#2b2c49);color:#f0edf9}
+.app[data-theme="moonlit"] .mode-icon,.app[data-theme="moonlit"] .mode-arrow,.app[data-theme="moonlit"] .choice svg{color:#d2c2ff}
+.app[data-theme="moonlit"] .primary{background:linear-gradient(180deg,#d3c5ff,#a897dc);color:#242039}
+.app[data-theme="moonlit"] .iconbtn,.app[data-theme="moonlit"] .theme-dropdown{background:#302f4b;border-color:#625d82;color:#f0edf9}
+.app[data-theme="moonlit"] .theme-option{background:#3a3858;border-color:#5b567d;color:#f0edf9}
+.app[data-theme="moonlit"] .theme-option.chosen{border-color:#c9b8ff;background:#504a72}
+.app[data-theme="moonlit"] .theme-option-icon{background:#282840}
+.app[data-theme="moonlit"] .theme-option>svg{color:#d2c2ff}
+.app[data-theme="moonlit"] input,.app[data-theme="moonlit"] select{background:#20233a!important;border-color:#5b567d!important;color:#f0edf9!important}
+.app[data-theme="moonlit"] .player small,.app[data-theme="moonlit"] .muted,.app[data-theme="moonlit"] .mode-card small{color:#c0bad8}
+.app[data-theme="moonlit"] footer{border-color:#494765;color:#aaa4c9}
