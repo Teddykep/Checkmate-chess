@@ -330,3 +330,89 @@ nav .theme-menu-trigger.active{border-color:#f2c66d;color:#f2c66d}
   border-bottom:4px solid #293f2d;
   box-shadow:inset 0 1px #d4e0a255,inset 0 -5px 0 #243a2b66,0 10px 28px #07140c66;
 }
+
+
+/* Spring refresh: soft watercolor garden, bright sky and calm botanical UI. */
+.app[data-theme="spring"]{
+  color:#344d3d;
+  background:
+    radial-gradient(ellipse 22% 7% at 17% 12%,#ffffffb8 0 38%,transparent 75%),
+    radial-gradient(ellipse 25% 8% at 79% 17%,#ffffffa8 0 35%,transparent 74%),
+    radial-gradient(ellipse 40% 20% at 50% 0%,#e8f8edaa 0 25%,transparent 75%),
+    linear-gradient(180deg,#a8d8eb 0%,#d8eee2 47%,#b7d49b 78%,#91b77c 100%);
+  background-attachment:fixed;
+}
+.app[data-theme="spring"] header{border-color:#ffffff8c}
+.app[data-theme="spring"] .brand{color:#376348}
+.app[data-theme="spring"] .eyebrow{color:#4d8058}
+.app[data-theme="spring"] .online,.app[data-theme="spring"] .live{color:#52745c}
+.app[data-theme="spring"] nav button,
+.app[data-theme="spring"] .secondary,
+.app[data-theme="spring"] .theme-menu-trigger{
+  color:#42664b;background:linear-gradient(180deg,#fbfff8,#e7f3e2);
+  border:1px solid #b5d0aa;box-shadow:0 2px 0 #a2bf98;
+}
+.app[data-theme="spring"] nav button.active,
+.app[data-theme="spring"] .theme-menu-trigger.active{
+  color:#fff;background:linear-gradient(180deg,#85b97b,#5f996a);
+  border-color:#77a975;box-shadow:0 2px 0 #4d8058;
+}
+.app[data-theme="spring"] .gamepanel,
+.app[data-theme="spring"] .auth,
+.app[data-theme="spring"] .setupbox,
+.app[data-theme="spring"] .bot-picker,
+.app[data-theme="spring"] .friend-rooms{
+  color:#38513f;background:linear-gradient(155deg,#fbfff8f5,#edf5e8f5);
+  border:1px solid #c0d6b5;border-radius:18px;
+  box-shadow:0 12px 32px #42674724,inset 0 1px #fff;
+}
+.app[data-theme="spring"] .mode-card,
+.app[data-theme="spring"] .choice{
+  color:#3e6047;background:linear-gradient(155deg,#fcfff8,#eaf4e5);
+  border:1px solid #bad3ae;border-radius:16px;
+  box-shadow:0 4px 0 #a9c89c,0 9px 20px #4267471c;
+}
+.app[data-theme="spring"] .mode-card:after,
+.app[data-theme="spring"] .choice:after{
+  content:"✿";position:absolute;right:15px;bottom:10px;
+  color:#d995aa;font-size:19px;opacity:.8;pointer-events:none;
+}
+.app[data-theme="spring"] .mode-icon,
+.app[data-theme="spring"] .mode-arrow,
+.app[data-theme="spring"] .choice svg{color:#60966a}
+.app[data-theme="spring"] .primary{
+  color:#fff;background:linear-gradient(180deg,#8fc78b,#5f9c70);
+  border:1px solid #75ad7c;box-shadow:0 3px 0 #4f805c;
+}
+.app[data-theme="spring"] .iconbtn,
+.app[data-theme="spring"] .theme-dropdown{
+  color:#3c5c43;background:#f1f8ec;border-color:#b9d1ae;
+}
+.app[data-theme="spring"] .theme-option{
+  color:#3c5c43;background:#f7fbf3;border-color:#c0d7b6;
+}
+.app[data-theme="spring"] .theme-option.chosen{background:#e0f0d9;border-color:#7eae78}
+.app[data-theme="spring"] .theme-option-icon{background:#e4f1dd}
+.app[data-theme="spring"] .theme-option>svg{color:#5d9666}
+.app[data-theme="spring"] input,
+.app[data-theme="spring"] select{
+  color:#344d3d!important;background:#f8fcf5!important;border-color:#b9d1ae!important;
+}
+.app[data-theme="spring"] .player small,
+.app[data-theme="spring"] .muted,
+.app[data-theme="spring"] .mode-card small{color:#66816a}
+.app[data-theme="spring"] .status{color:#47674f}
+.app[data-theme="spring"] footer{border-color:#ffffff8c;color:#557b5a}
+.app[data-theme="spring"] footer span{color:#628368}
+
+/* Moonlit crescent moon with a soft halo, floating above the star field. */
+.app[data-theme="moonlit"]{position:relative;isolation:isolate;overflow:visible}
+.app[data-theme="moonlit"]::before{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  top:clamp(78px,12vh,135px);right:max(8%,calc((100vw - 1080px)/2 + 42px));
+  width:clamp(54px,8vw,88px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fff9df 0%,#f4e9bd 58%,#d7c99d 100%);
+  box-shadow:0 0 18px 5px #e5dcff55,0 0 58px 17px #b8a9f02b;
+  -webkit-mask:radial-gradient(circle at 70% 32%,transparent 0 42%,#000 44%);
+  mask:radial-gradient(circle at 70% 32%,transparent 0 42%,#000 44%);
+}
