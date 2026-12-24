@@ -20,7 +20,7 @@ create table if not exists public.matchmaking_queue (
 );
 create table if not exists public.games (
  id uuid primary key default gen_random_uuid(),
- white_id uuid not null references auth.users(id),
+ white_id uuid references auth.users(id),
  black_id uuid references auth.users(id),
  fen text not null default 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
  ply integer not null default 0,
