@@ -9,11 +9,11 @@ const supabase=url&&key?createClient(url,key):null;
 const sets={classic:{label:'Classic',white:'#f8f3e9',black:'#242a35',glyph:'♟'},royal:{label:'Royal',white:'#f4d58d',black:'#7042a0',glyph:'♟'},pixel:{label:'Pixel',white:'#e8f2ff',black:'#2463a6',glyph:'♟'},neon:{label:'Neon',white:'#80f7ff',black:'#b24bff',glyph:'♟'}};
 const boards={wood:['#ead7b7','#a87952'],slate:['#cbd5e1','#64748b'],mint:['#d6f2df','#609b7b'],midnight:['#34445d','#182438']};
 const botLevels=[400,800,1200,1600,2000];
-const blockedNameWords=['fuck','shit','bitch','asshole','bastard','damn','hell','crap','dick','pussy','cunt','nigger','faggot'];
+const blockedNameWords=['fuck','shit','bitch','ass','asshole','bastard','damn','hell','crap','dick','pussy','cunt','nigger','faggot','slut','whore'];
 function cleanRoomName(value){
  const name=value.trim().replace(/[^a-zA-Z0-9 _.-]/g,'').replace(/\\s+/g,' ').slice(0,20);
  const normalized=name.toLowerCase().replace(/[0-9]/g,ch=>({'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b'}[ch]||ch));
- const words=normalized.split(/[^a-z]+/).filter(Boolean);
+ const words=normalized.split(/\\s+/).map(word=>word.replace(/[^a-z]/g,'')).filter(Boolean);
  return name.length>=2&&!words.some(word=>blockedNameWords.includes(word))?name:null;
 }
 function chooseBotMove(fen,rating){
