@@ -74,3 +74,160 @@
 .square.dark:focus,.square.dark:active{background:var(--dark)!important;}
 
 .move-path .move-path-arrow{fill:#ffd34e;stroke:#fff3bf;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #38260099)}
+
+
+/* CHESSDEN — mossy stone den / cozy pixel-art refresh */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap');
+:root{
+  color-scheme:dark;
+  font-family:'DM Sans',sans-serif;
+  color:#e8e6d4;
+  background:#18231d;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,#53664a 0,#293a2e 36%,#18231d 76%),
+    #18231d;
+  color:#e8e6d4;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.12;
+  background-image:
+    linear-gradient(90deg,transparent 0 15px,#a6b18a 16px,transparent 17px),
+    linear-gradient(transparent 0 15px,#a6b18a 16px,transparent 17px);
+  background-size:32px 32px;
+  mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+.app{position:relative;z-index:1;max-width:1080px;padding:0 24px}
+header{
+  height:82px;
+  border-bottom:4px solid #53624b;
+  box-shadow:0 4px 0 #111a15;
+}
+.brand{
+  gap:11px;
+  color:#c4d28d;
+  font:700 18px 'Silkscreen','Space Grotesk',sans-serif;
+  letter-spacing:0;
+  text-shadow:2px 2px 0 #27372b;
+}
+.brand svg{color:#c4d28d;filter:drop-shadow(2px 2px 0 #263429)}
+.online,.eyebrow{color:#b9c58a}
+.userpill{color:#e1e2ca}
+.iconbtn,nav button,.secondary{
+  border:2px solid #718064;
+  border-radius:4px;
+  background:linear-gradient(180deg,#465547,#344238);
+  color:#e4e4ce;
+  box-shadow:0 4px 0 #1a251d;
+}
+nav{gap:10px;padding:19px 0 30px}
+nav button{font-family:'Silkscreen',sans-serif;font-size:10px;padding:13px 17px}
+nav button.active{
+  background:linear-gradient(180deg,#c5d18f,#9eaf70);
+  border-color:#d7dfa7;color:#273329;
+  box-shadow:0 4px 0 #586849;
+}
+h1{
+  font:700 clamp(19px,3.2vw,27px) 'Silkscreen','Space Grotesk',sans-serif;
+  line-height:1.55;letter-spacing:-.5px;
+  color:#f0eedb;text-shadow:2px 3px 0 #25352a;
+  margin:8px 0 22px;
+}
+.eyebrow{font:700 10px 'Silkscreen',sans-serif;letter-spacing:1px}
+.play{max-width:620px}
+.gamepanel,.auth,.setupbox,.bot-picker,.friend-rooms,.promotion-dialog{
+  border:3px solid #718064;
+  border-radius:5px;
+  background:
+    linear-gradient(135deg,#455347 0%,#354438 52%,#2d3b31 100%);
+  box-shadow:0 6px 0 #18231d,0 12px 30px #080f0b66;
+}
+.gamepanel{padding:15px}
+.player{height:49px}
+.avatar{
+  border:2px solid #8c9a72;border-radius:3px;
+  background:#29382d;color:#d5df9e;
+  box-shadow:2px 2px 0 #1b271e;
+}
+.player b{color:#f0eedb}
+.player small{color:#b7c0a1}
+.board{
+  border:5px solid #899176;
+  border-radius:3px;
+  box-shadow:0 0 0 3px #26342a,0 5px 0 #1b281f;
+}
+.square.light{background:var(--light)}
+.square.dark{background:var(--dark)}
+.piece-svg{filter:drop-shadow(2px 3px 0 #18231d88)}
+.status{color:#d8dfbb;font-weight:700}
+.primary{
+  border:2px solid #d2dba0;border-radius:4px;
+  background:linear-gradient(180deg,#c4d28e,#9eaf70);
+  color:#273329;font-family:'Silkscreen',sans-serif;
+  font-size:10px;line-height:1.6;
+  box-shadow:0 4px 0 #5a6a4c;
+}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #5a6a4c}
+.secondary{font-family:'Silkscreen',sans-serif;font-size:9px;line-height:1.5}
+.mode-grid{gap:14px;margin-top:28px}
+.mode-card{
+  min-height:184px;padding:19px;
+  border:3px solid #718064;border-radius:5px;
+  background:linear-gradient(145deg,#4a5948,#344338);
+  color:#f0eedb;box-shadow:0 5px 0 #1a251d;
+}
+.mode-card:active{transform:translateY(3px);box-shadow:0 2px 0 #1a251d}
+.mode-icon{color:#c7d58f;text-shadow:2px 2px 0 #27372b}
+.mode-card b{font:700 13px 'Silkscreen',sans-serif;line-height:1.6}
+.mode-card small{color:#d0d4bc}
+.mode-arrow{color:#d0dc9a;font-family:'Silkscreen',sans-serif;font-size:9px;line-height:1.7}
+.back-link{color:#d1df99;font-family:'Silkscreen',sans-serif;font-size:10px}
+.friend-rooms>b,.bot-picker>b{font:700 12px 'Silkscreen',sans-serif;color:#f0eedb}
+.friend-rooms label,.bot-picker label,.auth label,.setupbox label{color:#d5d9c2}
+.friend-rooms select,.bot-picker select,.join-room input,.auth input,.setupbox input{
+  border:2px solid #77866a;border-radius:4px;
+  background:#202e25;color:#f0eedb;
+}
+.auth input:focus,.setupbox input:focus{border-color:#c6d58d}
+.toggle{background:#243329;border-radius:4px}
+.toggle button{border-radius:3px;color:#b8c2a7}
+.toggle button.on{background:#53654c;color:#e1e9b1}
+.notice{color:#e1d49a}
+.room-code{background:#243329;border:2px dashed #8b9874;border-radius:4px}
+.room-code strong{color:#d2df9a}
+.promotion-backdrop{background:#101a14dd}
+.promotion-dialog{color:#f0eedb}
+.promotion-dialog>b{font:700 14px 'Silkscreen',sans-serif;line-height:1.6}
+.promotion-options button{border:2px solid #718064;border-radius:4px;background:#26362b;color:#d5df9e}
+.promotion-options small{color:#d5d9c2}
+.promotion-cancel{color:#c5cfac}
+footer{
+  border-top:3px solid #53624b;color:#aab894;
+  font:700 9px 'Silkscreen',sans-serif;
+}
+footer span{font:12px 'VT323',monospace;letter-spacing:1.2px;color:#b8c3a2}
+.setup{position:relative;z-index:1}
+.setup .brand{font-size:16px}
+.setupbox{color:#e0e2cd}
+.setupbox a,.setupbox code{color:#d1df99}
+.setupbox code{background:#253329}
+.muted{color:#c0c9ad}
+.square.capture-target:after{border-color:#d5a66b;box-shadow:0 0 0 2px #29352a}
+.move-path path{stroke:#d4db91}
+.move-path circle{fill:#d4db91;stroke:#f1f0cf}
+.move-path .move-path-arrow{fill:#d4db91;stroke:#f1f0cf}
+@media(max-width:420px){
+  .app{padding:0 13px}
+  header{height:72px}
+  .brand{font-size:14px}
+  h1{font-size:18px}
+  nav button{font-size:9px;padding:12px 7px}
+  .mode-card b{font-size:11px}
+  .gamepanel{padding:9px}
+}
