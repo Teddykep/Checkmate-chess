@@ -60,3 +60,15 @@
 .bot-board .square.selected,.bot-board .square:focus,.bot-board .square:focus-visible,.bot-board .square:active{outline:none!important;box-shadow:none!important;filter:none!important;}
 .bot-board .square.selected.light{background:var(--light)!important;}
 .bot-board .square.selected.dark{background:var(--dark)!important;}
+
+
+/* Prevent iOS Safari from painting a yellow tap/focus tile on the move destination. */
+.square,.square:active,.square:focus,.square:focus-visible{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.square.light:focus,.square.light:active{background:var(--light)!important;}
+.square.dark:focus,.square.dark:active{background:var(--dark)!important;}
