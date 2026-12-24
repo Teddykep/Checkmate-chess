@@ -152,6 +152,23 @@ function App(){
   }
  }
  function haptic(pattern=[18]){try{if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate(pattern)}catch{}}
+  function beginDrag(sq){
+  if(!game||game.status!=='active'||promotion||busy)return;
+  const mine=(game.white_id===myId&&chess.turn()==='w')||(game.black_id===myId&&chess.turn()==='b');
+  const piece=chess.get(sq);if(!mine||!piece||piece.color!==chess.turn())return;
+  dragFromRef.current=sq;setSelected(sq);setLegal(chess.moves({square:sq,verbose:true}).map(m=>m.to));
+ }
+ function finishDrag(event){
+  const from=dragFromRef.current;if(!from)return;dragFromRef.current=null;
+  const el=document.elementFromPoint(event.clientX,event.clientY);
+  const tile=el&&el.closest('[data-square]');const target=tile&&tile.getAttribute('data-square');
+  if(!target||target===from)return;
+  if(!chess.moves({square:from,verbose:true}).some(m=>m.to===target))return;
+  suppressClickRef.current=true;window.setTimeout(()=>{suppressClickRef.current=false},300);
+  const pawn=chess.get(from);
+  if(pawn&&pawn.type==='p'&&((pawn.color==='w'&&target[1]==='8')||(pawn.color==='b'&&target[1]==='1'))){setPromotion({from:from,to:target,color:pawn.color});setSelected(null);setLegal([]);return;}
+  move(target,'q',from);
+ }
  async function move(to,promotionChoice='q',fromSquare=selected){
   if(!fromSquare||busy||!game)return;
   const g=new Chess(fen);let played;try{played=g.move({from:fromSquare,to,promotion:promotionChoice})}catch{return}
@@ -177,7 +194,7 @@ function App(){
   if(error)setNotice(error.message);else{setGame(data);setFen(data.fen);setNotice(data.result||'Move played')}
   setBusy(false);
  }
- function squareClick(sq){if(!game||game.status!=='active'||promotion)return;const mine=(game.white_id===myId&&chess.turn()==='w')||(game.black_id===myId&&chess.turn()==='b');if(!mine)return;if(selected&&legal.includes(sq)){const pawn=chess.get(selected);if(pawn?.type==='p'&&((pawn.color==='w'&&sq[1]==='8')||(pawn.color==='b'&&sq[1]==='1'))){setPromotion({from:selected,to:sq,color:pawn.color});setSelected(null);setLegal([]);return}move(sq);return}if(chess.get(sq)&&((chess.turn()==='w'&&chess.get(sq).color==='w')||(chess.turn()==='b'&&chess.get(sq).color==='b'))){setSelected(sq);setLegal(chess.moves({square:sq,verbose:true}).map(m=>m.to))}else{setSelected(null);setLegal([])}}
+ function squareClick(sq){if(suppressClickRef.current){suppressClickRef.current=false;return}if(!game||game.status!=='active'||promotion)return;const mine=(game.white_id===myId&&chess.turn()==='w')||(game.black_id===myId&&chess.turn()==='b');if(!mine)return;if(selected&&legal.includes(sq)){const pawn=chess.get(selected);if(pawn?.type==='p'&&((pawn.color==='w'&&sq[1]==='8')||(pawn.color==='b'&&sq[1]==='1'))){setPromotion({from:selected,to:sq,color:pawn.color});setSelected(null);setLegal([]);return}move(sq);return}if(chess.get(sq)&&((chess.turn()==='w'&&chess.get(sq).color==='w')||(chess.turn()==='b'&&chess.get(sq).color==='b'))){setSelected(sq);setLegal(chess.moves({square:sq,verbose:true}).map(m=>m.to))}else{setSelected(null);setLegal([])}}
  
  const checkedKing=chess.isCheck()?(()=>{for(const rank of '12345678')for(const file of 'abcdefgh'){const sq=file+rank,p=chess.get(sq);if(p?.type==='k'&&p.color===chess.turn())return sq}return null})():null;
  const squares=Array.from({length:64},(_,i)=>{const f='abcdefgh'[i%8],r=8-Math.floor(i/8);return f+r});
