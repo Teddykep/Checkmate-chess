@@ -5,3 +5,13 @@
 /* Clean, consistent vector chess pieces */
 .piece-svg{width:86%;height:86%;max-width:86%;max-height:86%;display:block;object-fit:contain;filter:drop-shadow(0 2px 1px #0005);pointer-events:none;}
 .square .piece-svg{position:relative;z-index:1;}
+
+.friend-rooms{margin-top:16px;padding:15px;border:1px solid #2a3b52;background:#162337;border-radius:14px;display:grid;gap:9px}
+.friend-rooms>b{font:600 14px 'Space Grotesk';color:#edf2f8}
+.friend-rooms>span{font-size:11px;color:#879bb5;line-height:1.5}
+.room-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#0e1928;border:1px dashed #61748e;border-radius:10px}
+.room-code strong{font:700 24px 'Space Grotesk';letter-spacing:5px;color:#f2c66d}
+.room-code .secondary{flex:0 0 auto;padding:8px 11px;font-size:11px}
+.join-room{display:flex;gap:8px}
+.join-room input{min-width:0;flex:1;background:#0e1928;border:1px solid #34465f;border-radius:9px;padding:11px;color:#fff;text-transform:uppercase;letter-spacing:2px}
+.join-room .secondary{flex:0 0 auto;padding:10px 13px}
