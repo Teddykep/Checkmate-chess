@@ -86,8 +86,10 @@
 .square.checkmate-king{z-index:6;overflow:visible}
 .square.checkmate-king .piece-svg{animation:kingCrumble 1.45s cubic-bezier(.2,.75,.25,1) forwards;transform-origin:50% 50%}
 .square.checkmate-king::after{content:"";position:absolute;inset:-12%;z-index:5;pointer-events:none;background:linear-gradient(145deg,transparent 43%,#f7d58a 44% 47%,transparent 48%) 5% 0%/42% 58% no-repeat,linear-gradient(35deg,transparent 42%,#d7e0e9 43% 47%,transparent 48%) 88% 8%/45% 58% no-repeat,linear-gradient(110deg,transparent 43%,#b7c5d5 44% 48%,transparent 49%) 15% 90%/48% 54% no-repeat,linear-gradient(65deg,transparent 42%,#f2c66d 43% 47%,transparent 48%) 90% 88%/42% 56% no-repeat;opacity:0;animation:kingShards 1.35s ease-out forwards}
-@keyframes kingCrumble{0%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:brightness(1)}22%{transform:translateY(-5%) rotate(-7deg) scale(1.05);filter:brightness(1.7)}55%{opacity:.9;transform:translate(4%,-8%) rotate(13deg) scale(.88);filter:brightness(1.4)}100%{opacity:0;transform:translate(10%,22%) rotate(28deg) scale(.28);filter:blur(5px)}}
-@keyframes kingShards{0%{opacity:0;transform:scale(.55) rotate(0)}24%{opacity:1}100%{opacity:0;transform:scale(1.5) rotate(24deg)}}
+@keyframes kingCrumble{0%{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:brightness(1)}22%{transform:translateY(-5%) rotate(-7deg) scale(1.05);filter:brightness(1.7)}55%{opacity:.9;transform:translate(4%,-8%) rotate(13deg) scale(.88);filter:brightness(1.4)}100%{opacity:.38;transform:translate(4%,7%) rotate(12deg) scale(.82);filter:blur(1.2px) brightness(.85)}}
+@keyframes kingShards{0%{opacity:0;transform:scale(.55) rotate(0)}24%{opacity:1}100%{opacity:.28;transform:scale(1.18) rotate(18deg)}}
+.square.checkmate-king.in-check{box-shadow:none!important;}
+.square.checkmate-king.in-check::before{display:none!important;}
 @media(prefers-reduced-motion:reduce){.square.checkmate-king .piece-svg,.square.checkmate-king::after{animation-duration:.01ms;animation-iteration-count:1}}
 
 
