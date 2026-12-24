@@ -122,7 +122,7 @@ function App(){
     setFen(r.fen);
    }
    setGame(r);setQueue(r.status==='waiting');
-   if(r.status==='finished')setNotice(r.result||'Game finished');
+   if(r.status==='finished'){if(current.status!=='finished'&&String(r.result||'').toLowerCase().includes('checkmate'))haptic([70,35,120,35,180]);setNotice(r.result||'Game finished');}
   };
   const refresh=async()=>{
    if(checking)return;checking=true;
@@ -186,7 +186,7 @@ function App(){
     if(choice)reply.move(choice);
     const botResult=reply.isGameOver()?(reply.isCheckmate()?'Bot wins by checkmate':'Draw'):null;
     const afterBot={...afterPlayer,fen:reply.fen(),ply:afterPlayer.ply+1,status:botResult?'finished':'active',result:botResult};
-    setGame(afterBot);setLastMove(reply.history({verbose:true}).at(-1));setFen(reply.fen());setNotice(botResult||'Your turn');setBusy(false);
+    if(botResult&&botResult.toLowerCase().includes('checkmate'))haptic([70,35,120,35,180]);setGame(afterBot);setLastMove(reply.history({verbose:true}).at(-1));setFen(reply.fen());setNotice(botResult||'Your turn');setBusy(false);
    },800);
    return;
   }
