@@ -117,6 +117,7 @@ function App(){
  async function move(to,promotionChoice='q',fromSquare=selected){
   if(!fromSquare||busy||!game)return;
   const g=new Chess(fen);try{g.move({from:fromSquare,to,promotion:promotionChoice})}catch{return}
+  setLastMove(g.history({verbose:true}).at(-1));
   setBusy(true);setSelected(null);setLegal([]);
   if(botGame){
    const result=g.isGameOver()?(g.isCheckmate()?'You win by checkmate':'Draw'):null;
