@@ -1,4 +1,4 @@
-# CHECKMATE — mobile-first online chess
+# CHESS DEN — mobile-first online chess
 
 A React + Vite chess web app with Supabase email/password accounts, matchmaking queue, realtime game updates, and saved piece/board themes.
 
