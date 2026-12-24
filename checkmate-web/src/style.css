@@ -72,3 +72,5 @@
 }
 .square.light:focus,.square.light:active{background:var(--light)!important;}
 .square.dark:focus,.square.dark:active{background:var(--dark)!important;}
+
+.move-path .move-path-arrow{fill:#ffd34e;stroke:#fff3bf;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #38260099)}
