@@ -416,3 +416,9 @@ nav .theme-menu-trigger.active{border-color:#f2c66d;color:#f2c66d}
   -webkit-mask:radial-gradient(circle at 70% 32%,transparent 0 42%,#000 44%);
   mask:radial-gradient(circle at 70% 32%,transparent 0 42%,#000 44%);
 }
+
+
+/* Moon belongs to the scrolling night sky, not the viewport. */
+.app[data-theme="moonlit"]{position:relative;isolation:isolate}
+.app[data-theme="moonlit"]::before{position:absolute;top:clamp(78px,12vh,135px);right:max(8%,calc((100vw - 1080px)/2 + 42px))}
+.app[data-theme="moonlit"]{background-attachment:scroll!important}
