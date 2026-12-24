@@ -35,7 +35,7 @@ function Piece({color,type,skin}) {
  const shapes={
   p:<><circle cx="50" cy="23" r="10.5"/><path d="M41 36c-1 7-4 12-9 18-4 5-6 12-7 20h50c-1-8-3-15-7-20-5-6-8-11-9-18z"/><path d="M38 76h24"/></>,
   r:<><path d="M28 17h12v10h7V17h7v10h7V17h11v24H28z"/><path d="M35 41h30l-3 34H38z"/><path d="M39 47h22M38 69h24"/></>,
-  n:<><path d="M29 76c1-9 4-17 11-24l8-7-9-10c-4-5-3-12 2-17l9-7 4 11 12 3 9 14-7 9-8 3 1 25z"/><path d="M43 24l8 7 9 1-5-9" /><circle cx="62" cy="34" r="2.5" fill={detail} stroke="none"/><path d="M35 76h31"/></>,
+  n:<><path d="M27 77c2-10 6-18 14-25l8-7-7-8c-5-6-4-14 2-19l8-5 2 10 10 3 10 13-4 9-9 4-2 10 8 15z"/><path d="M43 20l8 8 10 2-6-10" /><path d="M55 39c5 1 9 0 13-3" fill="none" stroke={detail} strokeWidth="2.5"/><circle cx="63" cy="32" r="2.6" fill={detail} stroke="none"/><path d="M34 77h34"/></>,
   b:<><circle cx="50" cy="17" r="7"/><path d="M45 27c-1 8-7 13-11 20-4 7-5 16-6 28h44c-1-12-2-21-6-28-4-7-10-12-11-20z"/><path d="M43 32l14 19" fill="none" stroke={detail} strokeWidth="4"/><path d="M39 67h22"/></>,
   q:<><path d="M25 20l10 9 15-17 15 17 10-9-5 25H30z"/><circle cx="24" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="76" cy="17" r="4"/><path d="M34 45h32l-4 30H38z"/><path d="M39 53h22"/></>,
   k:<><path d="M46 8h8v11h11v8H54v11h-8V27H35v-8h11z"/><path d="M39 42c0-7 5-11 11-11s11 4 11 11c0 7 5 12 9 18 3 5 4 10 4 16H26c0-6 1-11 4-16 4-6 9-11 9-18z"/><path d="M38 66h24"/></>
