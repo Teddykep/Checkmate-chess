@@ -51,7 +51,7 @@ function Piece({color,type,skin}) {
   p:<><circle cx="50" cy="23" r="10.5"/><path d="M41 36c-1 7-4 12-9 18-4 5-6 12-7 20h50c-1-8-3-15-7-20-5-6-8-11-9-18z"/><path d="M38 76h24"/></>,
   r:<><path d="M28 17h12v10h7V17h7v10h7V17h11v24H28z"/><path d="M35 41h30l-3 34H38z"/><path d="M39 47h22M38 69h24"/></>,
   n:<><path d="M27 77c2-10 6-18 14-25l8-7-7-8c-5-6-4-14 2-19l8-5 2 10 10 3 10 13-4 9-9 4-2 10 8 15z"/><path d="M43 20l8 8 10 2-6-10" /><path d="M55 39c5 1 9 0 13-3" fill="none" stroke={detail} strokeWidth="2.5"/><circle cx="63" cy="32" r="2.6" fill={detail} stroke="none"/><path d="M34 77h34"/></>,
-  b:<><path d="M50 7c-5 3-7 8-6 14-2 5-1 10 3 14l-3 9c-4 7-7 16-9 27h30c-2-11-5-20-9-27l-3-9c4-4 5-9 3-14 1-6-1-11-6-14z"/><path d="M50 12c-3 4-4 8-4 12-1 4 1 8 4 10 3-2 5-6 4-10 0-4-1-8-4-12z" fill="none" stroke={detail} strokeWidth="2.5"/><path d="M42 43h16M39 68h22"/></>,
+  b:<><circle cx="50" cy="18" r="9"/><path d="M44 27c-2 4-1 6 3 9l-3 8c-4 7-7 16-9 27h30c-2-11-5-20-9-27l-3-8c4-3 5-5 3-9z"/><path d="M44 14l12 9" fill="none" stroke={detail} strokeWidth="2.5"/><path d="M42 43h16M39 68h22"/></>,
   q:<><path d="M25 20l10 9 15-17 15 17 10-9-5 25H30z"/><circle cx="24" cy="17" r="4"/><circle cx="50" cy="10" r="4"/><circle cx="76" cy="17" r="4"/><path d="M34 45h32l-4 30H38z"/><path d="M39 53h22"/></>,
   k:<><path d="M46 8h8v11h11v8H54v11h-8V27H35v-8h11z"/><path d="M39 42c0-7 5-11 11-11s11 4 11 11c0 7 5 12 9 18 3 5 4 10 4 16H26c0-6 1-11 4-16 4-6 9-11 9-18z"/><path d="M38 66h24"/></>
  };
