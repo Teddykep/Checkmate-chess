@@ -422,3 +422,74 @@ nav .theme-menu-trigger.active{border-color:#f2c66d;color:#f2c66d}
 .app[data-theme="moonlit"]{position:relative;isolation:isolate}
 .app[data-theme="moonlit"]::before{position:absolute;top:clamp(78px,12vh,135px);right:max(8%,calc((100vw - 1080px)/2 + 42px))}
 .app[data-theme="moonlit"]{background-attachment:scroll!important}
+
+ 
+/* Coral: a calm underwater scene with reef-colored accents. The chessboard stays unchanged. */
+.app[data-theme="coral"]{
+  color:#e8fbff;
+  background:
+    radial-gradient(ellipse 22% 16% at 12% 18%,#52d4c755 0 22%,transparent 75%),
+    radial-gradient(ellipse 30% 22% at 88% 35%,#ff927b33 0 18%,transparent 72%),
+    radial-gradient(ellipse 42% 25% at 50% 100%,#087d91aa 0 20%,transparent 75%),
+    linear-gradient(180deg,#0b6682 0%,#084c70 44%,#092d50 100%);
+  background-attachment:scroll;
+}
+.app[data-theme="coral"] header{border-color:#53b9c4}
+.app[data-theme="coral"] .brand,.app[data-theme="coral"] .eyebrow{color:#8cf0df}
+.app[data-theme="coral"] nav button,
+.app[data-theme="coral"] .secondary,
+.app[data-theme="coral"] .theme-menu-trigger{
+  color:#e8fbff;background:linear-gradient(180deg,#187d91,#105b78);
+  border:1px solid #42aeb5;box-shadow:inset 0 1px #b2fff033,0 3px 0 #073b59;
+}
+.app[data-theme="coral"] nav button.active,
+.app[data-theme="coral"] .theme-menu-trigger.active{
+  color:#073c54;background:linear-gradient(180deg,#a0f1dc,#53cbbd);
+  border-color:#b5fff0;
+}
+.app[data-theme="coral"] .gamepanel,
+.app[data-theme="coral"] .auth,
+.app[data-theme="coral"] .setupbox,
+.app[data-theme="coral"] .bot-picker,
+.app[data-theme="coral"] .friend-rooms{
+  color:#eafaff;background:linear-gradient(155deg,#176b83f5,#103e62f5);
+  border:1px solid #348da0;border-top:4px solid #ff987f;
+  border-radius:18px;box-shadow:0 12px 32px #001d3566,inset 0 1px #b7fff022;
+}
+.app[data-theme="coral"] .mode-card,
+.app[data-theme="coral"] .choice{
+  color:#eafaff;background:
+    radial-gradient(circle at 90% 82%,#ff927b55 0 5px,transparent 6px),
+    radial-gradient(circle at 84% 89%,#ffbd8c66 0 3px,transparent 4px),
+    linear-gradient(145deg,#197d91,#10496b);
+  border:1px solid #49a9b2;border-bottom:4px solid #073b59;
+  border-radius:16px;box-shadow:0 8px 22px #001d3544;
+}
+.app[data-theme="coral"] .mode-card:after,
+.app[data-theme="coral"] .choice:after{
+  content:"🪸  ·  ✦";position:absolute;right:13px;bottom:8px;
+  color:#ffad99;font-size:15px;opacity:.82;pointer-events:none;
+}
+.app[data-theme="coral"] .mode-icon,
+.app[data-theme="coral"] .mode-arrow,
+.app[data-theme="coral"] .choice svg{color:#83ead8}
+.app[data-theme="coral"] .primary{
+  color:#073b52;background:linear-gradient(180deg,#ffb09a,#f47f78);
+  border:1px solid #ffc2ad;box-shadow:0 3px 0 #a94f59;
+}
+.app[data-theme="coral"] .iconbtn,
+.app[data-theme="coral"] .theme-dropdown{
+  color:#eafaff;background:#104967;border-color:#3b9cac;
+}
+.app[data-theme="coral"] .theme-dropdown{box-shadow:0 18px 48px #001b2caa}
+.app[data-theme="coral"] .theme-option{color:#eafaff;background:#155875;border-color:#348da0}
+.app[data-theme="coral"] .theme-option.chosen{background:#1d7185;border-color:#ffad99}
+.app[data-theme="coral"] .theme-option-icon{background:#0b3e5c}
+.app[data-theme="coral"] .theme-option>svg{color:#ffad99}
+.app[data-theme="coral"] input,
+.app[data-theme="coral"] select{color:#eafaff!important;background:#0b3e5c!important;border-color:#348da0!important}
+.app[data-theme="coral"] .player small,
+.app[data-theme="coral"] .muted,
+.app[data-theme="coral"] .mode-card small{color:#b8e4e9}
+.app[data-theme="coral"] .status{color:#a6f1df}
+.app[data-theme="coral"] footer{border-color:#348da0;color:#9bd7df}
