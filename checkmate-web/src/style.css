@@ -74,3 +74,9 @@
 .square.dark:focus,.square.dark:active{background:var(--dark)!important;}
 
 .move-path .move-path-arrow{fill:#ffd34e;stroke:#fff3bf;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #38260099)}
+
+
+/* Clear square-framed check indicator and prominent terminal state. */
+.square.in-check{position:relative;z-index:2;}
+.square.in-check::before{content:"";position:absolute;inset:0;border:5px solid #e32636;pointer-events:none;z-index:3;box-sizing:border-box;}
+.checkmate-status{margin:16px 0 8px;padding:17px 12px;border:2px solid #e32636;border-radius:13px;background:linear-gradient(135deg,#5a1722,#301923);color:#fff;font:800 18px 'Space Grotesk';letter-spacing:.2px;text-align:center;box-shadow:0 0 0 3px #e3263622,0 8px 24px #0005;}
