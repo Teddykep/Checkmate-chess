@@ -43,7 +43,6 @@
 .promotion-cancel{margin-top:16px;border:0;background:transparent;color:#9fb0c5;padding:8px 14px}
 
 /* Board state indicators */
-.square.last-move{box-shadow:inset 0 0 0 999px #f2c66d38;}
 .square.in-check{box-shadow:inset 0 0 0 4px #f0525d, inset 0 0 0 999px #e43f4b55;}
 
 /* Duolingo-style last-move route overlay */
