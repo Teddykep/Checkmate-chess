@@ -55,3 +55,8 @@
 .square.selected,.square:focus,.square:focus-visible{outline:none!important;box-shadow:none!important;filter:none!important;}
 .square.selected.light{background:var(--light)!important;}
 .square.selected.dark{background:var(--dark)!important;}
+
+/* Bot board: selected/tapped squares must keep their normal tile color. */
+.bot-board .square.selected,.bot-board .square:focus,.bot-board .square:focus-visible,.bot-board .square:active{outline:none!important;box-shadow:none!important;filter:none!important;}
+.bot-board .square.selected.light{background:var(--light)!important;}
+.bot-board .square.selected.dark{background:var(--dark)!important;}
