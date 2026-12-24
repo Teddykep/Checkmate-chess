@@ -174,7 +174,8 @@ function App(){
   const a=point(from),b=point(to),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
   const ux=dx/len,uy=dy/len,px=-uy,py=ux,baseX=b.x-ux*38,baseY=b.y-uy*38;
   const arrow=piece==='n'?'':`M ${b.x} ${b.y} L ${baseX+px*23} ${baseY+py*23} L ${baseX-px*23} ${baseY-py*23} Z`;
-  return {d:`M ${a.x} ${a.y} L ${b.x} ${b.y}`,x:a.x,y:a.y,endX:b.x,endY:b.y,arrow};
+  const lineEndX=piece==='n'?b.x:baseX,lineEndY=piece==='n'?b.y:baseY;
+  return {d:`M ${a.x} ${a.y} L ${lineEndX} ${lineEndY}`,x:a.x,y:a.y,endX:b.x,endY:b.y,arrow};
  };
  async function signOut(){await supabase.auth.signOut();setGame(null);setTab('play')}
  if(!supabase)return <main className="setup"><div className="brand"><Crown/> CHESSDEN</div><h1>Your chess club starts here.</h1><p className="muted">The mobile-ready app is built. Connect a Supabase project to turn on real accounts, persistent profiles, and live matchmaking.</p><div className="setupbox"><h2>Quick setup</h2><ol><li>Create a free project at <a href="https://supabase.com/dashboard" target="_blank">Supabase</a>.</li><li>Run the SQL in <code>supabase/schema.sql</code> in the SQL Editor.</li><li>Copy <code>.env.example</code> to <code>.env</code> and add your project URL and publishable/anon key.</li><li>Run <code>npm install</code>, then <code>npm run dev</code>.</li></ol><p>Full deployment steps are in <code>README.md</code>.</p></div></main>;
