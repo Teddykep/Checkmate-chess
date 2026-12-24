@@ -82,14 +82,14 @@
 .checkmate-status{margin:16px 0 8px;padding:17px 12px;border:2px solid #e32636;border-radius:13px;background:linear-gradient(135deg,#5a1722,#301923);color:#fff;font:800 18px 'Space Grotesk';letter-spacing:.2px;text-align:center;box-shadow:0 0 0 3px #e3263622,0 8px 24px #0005;}
 
 /* Checkmate: matching-color shards break away while the red square border stays fixed. */
-.square.checkmate-king{z-index:6;overflow:visible}
+.square.checkmate-king{z-index:6;overflow:hidden;isolation:isolate}
 .square.checkmate-king .piece-svg{animation:kingFracture 1.55s ease-in forwards;transform-origin:50% 50%}
 .square.checkmate-king::before,.square.checkmate-king::after{content:"";position:absolute;inset:8%;z-index:7;pointer-events:none;opacity:0;background:var(--fragment-color,#f8f3e9)}
 .square.checkmate-king::before{clip-path:polygon(0 0,43% 0,34% 28%,58% 40%,32% 64%,45% 100%,0 82%);animation:kingFragmentsA 1.55s ease-out forwards}
 .square.checkmate-king::after{clip-path:polygon(55% 0,100% 0,100% 100%,62% 88%,72% 58%,48% 42%);animation:kingFragmentsB 1.55s ease-out forwards}
-@keyframes kingFracture{0%{opacity:1;transform:scale(1);filter:brightness(1);clip-path:inset(0)}18%{opacity:1;transform:scale(1.04);filter:brightness(1.35);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}38%{opacity:1;transform:translateY(2%) scale(.96);filter:brightness(1.15);clip-path:polygon(12% 0,88% 0,77% 18%,100% 32%,79% 49%,93% 66%,69% 100%,30% 100%,12% 79%,0 61%,17% 43%,0 24%)}68%{opacity:.85;transform:translateY(8%) scale(.82);filter:brightness(1.05);clip-path:polygon(25% 0,75% 0,62% 25%,84% 43%,62% 60%,76% 100%,37% 100%,24% 76%,8% 58%,25% 39%)}100%{opacity:0;transform:translateY(16%) scale(.58);filter:brightness(.8);clip-path:polygon(42% 0,60% 0,54% 32%,67% 51%,51% 65%,58% 100%,42% 100%,39% 70%,26% 55%,42% 35%)}}
-@keyframes kingFragmentsA{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(-12%,24%) scale(1.15)}}
-@keyframes kingFragmentsB{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(13%,30%) scale(1.15)}}
+@keyframes kingFracture{0%{opacity:1;transform:scale(1);filter:brightness(1);clip-path:inset(0)}18%{opacity:1;transform:scale(1.04);filter:brightness(1.35);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}38%{opacity:1;transform:translateY(2%) scale(.96);filter:brightness(1.15);clip-path:polygon(12% 0,88% 0,77% 18%,100% 32%,79% 49%,93% 66%,69% 100%,30% 100%,12% 79%,0 61%,17% 43%,0 24%)}68%{opacity:.85;transform:translateY(4%) scale(.82);filter:brightness(1.05);clip-path:polygon(25% 0,75% 0,62% 25%,84% 43%,62% 60%,76% 100%,37% 100%,24% 76%,8% 58%,25% 39%)}100%{opacity:0;transform:translateY(5%) scale(.58);filter:brightness(.8);clip-path:polygon(42% 0,60% 0,54% 32%,67% 51%,51% 65%,58% 100%,42% 100%,39% 70%,26% 55%,42% 35%)}}
+@keyframes kingFragmentsA{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(-4%,7%) scale(1.08)}}
+@keyframes kingFragmentsB{0%,20%{opacity:0;transform:scale(.3)}38%{opacity:1}100%{opacity:.95;transform:translate(4%,8%) scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.square.checkmate-king .piece-svg,.square.checkmate-king::after{animation-duration:.01ms;animation-iteration-count:1}}
 
 /* Touch dragging is enabled only while the board is in full-screen mode. */
