@@ -91,6 +91,17 @@
 @media(prefers-reduced-motion:reduce){.square.checkmate-king .piece-svg,.square.checkmate-king::after{animation-duration:.01ms;animation-iteration-count:1}}
 
 
-/* Keep touch gestures on the chessboard instead of letting iOS Safari scroll the page. */
-.board{touch-action:none!important;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
-.board .square{touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Touch dragging is enabled only while the board is in full-screen mode. */
+.board{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.board .square{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fullscreen-mode{position:fixed!important;inset:0!important;z-index:1000!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;background:#101b2a!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:8px!important;overflow:auto!important}
+.fullscreen-mode .fullscreen-controls{display:flex;justify-content:flex-end;flex:0 0 auto}
+.fullscreen-mode .fullscreen-controls button{flex:0 0 auto;padding:10px 14px}
+.fullscreen-mode .player{width:min(100%,min(76vh,76vw));max-width: min(100%,720px);margin:0 auto;flex:0 0 auto}
+.fullscreen-mode .board{width:min(100%,min(76vh,76vw));max-width: min(100%,720px);max-height:calc(100dvh - 150px);aspect-ratio:1;margin:0 auto;touch-action:none!important;overscroll-behavior:contain;flex:0 1 auto}
+.fullscreen-mode .board .square{touch-action:none!important;-webkit-touch-callout:none}
+.fullscreen-mode .piece-svg{width:88%;height:88%}
+.drag-ghost{position:fixed;z-index:1200;width:12vw;height:12vw;max-width:84px;max-height:84px;min-width:48px;min-height:48px;transform:translate(-50%,-55%);pointer-events:none;display:grid;place-items:center;filter:drop-shadow(0 5px 6px #0009)}
+.drag-ghost .piece-svg{width:100%;height:100%}
+@media(orientation:landscape){.fullscreen-mode .player{width:min(12vh,90vw);align-self:center}.fullscreen-mode .board{width:min(calc(100dvh - 110px),calc(100vw - 24px));max-height:calc(100dvh - 24px)}.fullscreen-mode{flex-direction:row!important;align-items:center}.fullscreen-mode .fullscreen-controls{position:absolute;top:10px;right:12px;z-index:5}.fullscreen-mode .player{position:absolute;left:12px;width:100px;flex-direction:column;align-items:center;text-align:center}.fullscreen-mode .player.bottom{left:auto;right:12px}}
+
