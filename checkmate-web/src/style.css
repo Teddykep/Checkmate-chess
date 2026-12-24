@@ -27,3 +27,5 @@
 .bot-picker .primary{width:100%}
 .full-action{width:100%;margin-top:8px}
 @media(max-width:420px){.mode-grid{grid-template-columns:1fr}.mode-card{min-height:145px}}
+
+.clock-row{display:flex;justify-content:space-between;gap:10px;margin:12px 0 0}.clock{flex:1;text-align:center;padding:9px 12px;border:1px solid #34465f;border-radius:9px;background:#0e1928;color:#b8c7d9;font:700 14px 'Space Grotesk';font-variant-numeric:tabular-nums}.active-clock{border-color:#f2c66d;color:#f2c66d;background:#253248}.square.capture-target:after{width:72%;height:72%;background:transparent;border:4px solid #d94b54;box-shadow:0 0 0 2px #fff5;opacity:.95}.square.capture-target{z-index:1}
