@@ -493,3 +493,11 @@ nav .theme-menu-trigger.active{border-color:#f2c66d;color:#f2c66d}
 .app[data-theme="coral"] .mode-card small{color:#b8e4e9}
 .app[data-theme="coral"] .status{color:#a6f1df}
 .app[data-theme="coral"] footer{border-color:#348da0;color:#9bd7df}
+
+
+/* Keep the checkmated king and its square intact; disable the fracture/shard effect. */
+.square.checkmate-king .piece-svg{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+.square.checkmate-king::before,.square.checkmate-king::after{display:none!important;animation:none!important;opacity:0!important}
+
+/* Avoid offset duplicate-looking chess glyphs on mobile and desktop. */
+.whitepiece,.blackpiece{text-shadow:none!important}
